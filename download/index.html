@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  The landing page for PathWe's paid Instagram ad (2026-12-01). Meta refuses an
+  App Store link on a traffic ad, so the ad's "Download" button lands here and
+  one tap goes on to the App Store. The link carries ct=meta-ad, so App Store
+  Connect → Analytics → Campaigns counts these downloads on their own.
+  Hand-written; scripts/build-legal-site.py does not touch this folder.
+  English, with Spanish and Portuguese picked from the phone's language.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PathWe — Download</title>
+<meta name="description" content="PathWe: your relationship's story, on a timeline and a map. Free on the App Store.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFBF7;--text:#33232A;--muted:#8A707B;--accent:#D95D7B;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#221820;--text:#F7E9EC;--muted:#C9AEB8;--accent:#EFA3B6;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:400 17px/1.5 Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center}
+main{width:100%;max-width:420px;padding:48px 24px;text-align:center}
+.icon{width:120px;height:120px;border-radius:27px;box-shadow:0 18px 40px rgba(120,50,70,.22)}
+h1{font:400 52px/1 "Instrument Serif",Georgia,serif;margin:28px 0 10px}
+.tagline{font:400 26px/1.2 "Instrument Serif",Georgia,serif;color:var(--accent);margin:0 0 14px}
+.points{color:var(--muted);margin:0 0 32px}
+.store{display:inline-block;padding:18px 34px;border-radius:999px;background:linear-gradient(135deg,#E37E98,#E98A67);color:#fff;font:600 19px/1 Figtree,sans-serif;text-decoration:none;box-shadow:0 14px 32px rgba(217,93,123,.35)}
+.free{color:var(--muted);font-size:14px;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" alt="PathWe app icon" width="120" height="120">
+  <h1>PathWe</h1>
+  <p class="tagline" data-i18n="tagline">Never miss the day that matters.</p>
+  <p class="points" data-i18n="points">Your days together, every anniversary reminder, your memories on a map.</p>
+  <a class="store" data-i18n="button" href="https://apps.apple.com/app/apple-store/id6822056634?pt=129493749&amp;ct=meta-ad&amp;mt=8">Download on the App Store</a>
+  <p class="free" data-i18n="free">Free · No ads · No account</p>
+</main>
+<script>
+  // Spanish and Portuguese for the Latin American ad; English otherwise.
+  const copy = {
+    es: { tagline: "Nunca olvides el día que importa.", points: "Sus días juntos, cada aniversario recordado, sus recuerdos en un mapa.", free: "Gratis · Sin anuncios · Sin cuenta", button: "Descargar en el App Store" },
+    pt: { tagline: "Nunca esqueça o dia que importa.", points: "Seus dias juntos, cada aniversário lembrado, suas memórias em um mapa.", free: "Grátis · Sem anúncios · Sem conta", button: "Baixar na App Store" }
+  };
+  const lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+  const c = copy[lang];
+  if (c) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = c[el.dataset.i18n]; });
+  }
+</script>
+</body>
+</html>
