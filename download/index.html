@@ -2,7 +2,9 @@
 <!--
   The landing page for PathWe's paid Instagram ad (2026-12-01). Meta refuses an
   App Store link on a traffic ad, so the ad's "Download" button lands here and
-  one tap goes on to the App Store. The link carries ct=meta-ad, so App Store
+  the page goes on to the App Store by itself (2026-12-03: clicks arrived but
+  nobody installed while it waited for a second tap; the button stays for a
+  browser that blocks the redirect). The link carries ct=meta-ad, so App Store
   Connect → Analytics → Campaigns counts these downloads on their own.
   Hand-written; scripts/build-legal-site.py does not touch this folder.
   English, with Spanish and Portuguese picked from the phone's language.
@@ -12,6 +14,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PathWe — Download</title>
+<meta http-equiv="refresh" content="2;url=https://apps.apple.com/app/apple-store/id6822056634?pt=129493749&amp;ct=meta-ad&amp;mt=8">
 <meta name="description" content="PathWe: your relationship's story, on a timeline and a map. Free on the App Store.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,6 +44,12 @@ h1{font:400 52px/1 "Instrument Serif",Georgia,serif;margin:28px 0 10px}
   <p class="free" data-i18n="free">Free · No ads · No account</p>
 </main>
 <script>
+  // Straight on to the App Store: the visitor already tapped "Download" in
+  // the ad. A moment's pause so the page has painted — a redirect before the
+  // first frame reads as a broken link in Instagram's browser. The refresh
+  // tag above does the same where scripts are off.
+  setTimeout(() => { location.replace(document.querySelector(".store").href); }, 400);
+
   // Spanish and Portuguese for the Latin American ad; English otherwise.
   const copy = {
     es: { tagline: "Nunca olvides el día que importa.", points: "Sus días juntos, cada aniversario recordado, sus recuerdos en un mapa.", free: "Gratis · Sin anuncios · Sin cuenta", button: "Descargar en el App Store" },
